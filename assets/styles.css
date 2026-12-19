@@ -389,7 +389,8 @@ em,.it{font-family:var(--serif);font-style:italic;font-weight:500;letter-spacing
 .hero__frames{position:absolute;inset:0;z-index:1;will-change:transform;backface-visibility:hidden}
 .hero__frames img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 62%}
 .hero__frames .f2,.hero__frames .f3{opacity:0;will-change:opacity}
-@media (max-aspect-ratio:82/100){.hero__frames img{object-position:42% 50%}}
+.hero__frames picture{position:absolute;inset:0;display:block}
+@media (max-aspect-ratio:82/100){.hero__frames picture{background:var(--top)}.hero__frames img{top:auto;bottom:0;left:-16.25%;right:auto;width:125%;max-width:none;height:auto;object-fit:fill;-webkit-mask-image:linear-gradient(transparent,#000 6%);mask-image:linear-gradient(transparent,#000 6%)}}
 .hero__flash{right:auto;bottom:auto;left:50%;top:50%;width:200px;height:200px;border-radius:50%;background:radial-gradient(closest-side,#fff 0,#fff 35%,rgba(255,248,232,.92) 55%,rgba(255,236,200,.5) 75%,rgba(255,230,190,0) 100%)!important;transform:translate3d(-50%,-50%,0) scale(.1);will-change:transform,opacity}
 .hero__copy,.hero__phrase,.hero__brand,.hero__mark,.hero__name,.hero__tag,.hero__line{will-change:transform,opacity}
 .hero__vignette,.hero__grain,.hero__copy,.hero__phrase,.hero__bottom,.hero__credit,.hero__progress,.hero__wash,.hero__flash,.hero__brand{z-index:2}

@@ -73,9 +73,9 @@
       const W = pin.clientWidth, H = pin.clientHeight, m = mq.matches;
       const ir = Number(m ? wrap.dataset.ratioM : wrap.dataset.ratio);
       const [sx, sy] = (m ? wrap.dataset.sunM : wrap.dataset.sun).split(' ').map(Number);
-      const [px, py] = m ? [.42, .5] : [.5, .62];
-      let dw, dh; if (W / H > ir) { dw = W; dh = W / ir; } else { dh = H; dw = H * ir; }
-      const dx = (W - dw) * px, dy = (H - dh) * py;
+      let dw, dh, dx, dy;
+      if (m) { dw = W * 1.25; dh = dw / ir; dx = -W * .1625; dy = H - dh; }   // телефон: кадр шире экрана, небо сверху — цветом
+      else { if (W / H > ir) { dw = W; dh = W / ir; } else { dh = H; dw = H * ir; } dx = (W - dw) * .5; dy = (H - dh) * .62; }
       fit = { sx: dx + dw * sx, sy: dy + dh * sy, diag: Math.hypot(W, H) };
       wrap.style.transformOrigin = `${fit.sx.toFixed(1)}px ${fit.sy.toFixed(1)}px`;
       if (flash) { flash.style.left = fit.sx.toFixed(1) + 'px'; flash.style.top = fit.sy.toFixed(1) + 'px'; }
